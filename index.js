@@ -18,7 +18,14 @@ const client = new MongoClient(uri, {
   }
 });
 client.connect().catch(console.dir);
-const featuredCollection = client.db("freelancerDB").collection("freelancers")
+const freelancerCollection = client.db("freelancerDB").collection("task");
+
+app.post('/task', async(req, res)=>{
+  const addTask = req.body;
+  const result = await freelancerCollection.insertOne(addTask);
+  res.send(result)
+  // console.log(req.body);
+})
 
     // Send a ping to confirm a successful connection
      client.db("admin").command({ ping: 1 });
