@@ -33,10 +33,20 @@ app.get('/task/:id', async(req, res)=>{
 res.send(result)
   
 })
+// mytask
+app.get('/myTask', async(req, res)=>{
+  const email = req.query.email
+const query = {
+  email:email
+}
+const result = await freelancerCollection.find(query).toArray()
+res.send(result)
+})
+
+// feature task
 app.get('/featuredTasks', async(req, res)=>{
   const result = await freelancerCollection.find().sort({deadline:-1}).limit(6).toArray();
   res.send(result)
-  console.log("feature task",result);
   
 })
 
