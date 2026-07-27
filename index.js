@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -20,11 +20,30 @@ const client = new MongoClient(uri, {
 client.connect().catch(console.dir);
 const freelancerCollection = client.db("freelancerDB").collection("task");
 
+app.get('/task', async(req, res)=>{
+  const query = freelancerCollection.find();
+  const result = await query.toArray();
+  res.send(result)
+})
+
+app.get('/task/:id', async(req, res)=>{
+  const id = req.params.id;
+  const filter = {_id: new ObjectId(id)};
+  const result = await freelancerCollection.findOne(filter)
+res.send(result)
+  
+})
+app.get('/featuredTasks', async(req, res)=>{
+  const result = await freelancerCollection.find().sort({deadline:-1}).limit(6).toArray();
+  res.send(result)
+  console.log("feature task",result);
+  
+})
+
 app.post('/task', async(req, res)=>{
   const addTask = req.body;
   const result = await freelancerCollection.insertOne(addTask);
   res.send(result)
-  // console.log(req.body);
 })
 
     // Send a ping to confirm a successful connection
