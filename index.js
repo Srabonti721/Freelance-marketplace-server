@@ -56,6 +56,19 @@ app.post('/task', async(req, res)=>{
   res.send(result)
 })
 
+app.put('/task/:id', async(req, res)=>{
+  const id = req.params.id ;
+  const filter = {_id: new ObjectId(id)};
+  const updatedForm = req.body;
+  const updatedDoc = {
+    $set: updatedForm
+  }
+  const option = {upsert: true}
+const result = await freelancerCollection.updateOne(filter, updatedDoc, option);
+res.send(result)
+  
+})
+
 app.delete('/task/:id', async(req, res)=>{
   const id = req.params.id;
   const query = {_id: new ObjectId(id)}
